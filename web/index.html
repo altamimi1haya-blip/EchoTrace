@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12161c">
+<title>EchoTrace — عربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped operator app — calm, certain, plain Saudi Arabic.
+   IDEA: a signal trace; each case walks down a ladder of channels (device → SMS → Wi-Fi → queued).
+   PICTURE: the app itself, full screen on the phone; the agent desk as a two-pane console.
+   COLOUR and TYPE: ink #12161c, white, one signal accent #ff4f2e; Tajawal.
+   LAYOUT: app column max 480px with bottom nav; agent view list + detail; demo controls in a bottom sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f3f0,#0e1115);--card:light-dark(#fff,#171b21);--ink:light-dark(#12161c,#eef0f2);--inv:light-dark(#fff,#12161c);--mute:light-dark(#5d646d,#9aa3ad);--line:light-dark(#e2e3df,#2a3038);--acc:#ff4f2e;--accs:light-dark(#fff0ec,#3a1d16);--ok:light-dark(#0f7a4a,#4fd39a);--oks:light-dark(#e6f5ee,#11301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#vApp{max-width:480px;margin:auto;min-height:100dvh;background:var(--card);display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.hd{position:sticky;top:0;z-index:5;background:var(--card);padding:calc(env(safe-area-inset-top) + 12px) 18px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--acc)}
+.net{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.net.wifi{background:var(--oks);color:var(--ok)}.net.sms{background:var(--accs);color:var(--acc)}.net.none{background:var(--ink);color:var(--inv)}
+#scr{flex:1;padding:18px 18px 110px}
+.nav{position:fixed;bottom:0;inset-inline:0;max-width:480px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.nav button{border:0;background:none;min-height:60px;font-size:13px;font-weight:700;color:var(--mute);display:grid;place-items:center;gap:0;padding:6px 0}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current=true]{color:var(--acc)}
+.fab{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));inset-inline-end:max(14px,calc(50% - 226px));z-index:7;border:0;border-radius:99px;background:var(--ink);color:var(--inv);font-size:13px;font-weight:700;padding:10px 14px;min-height:44px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+</style>
+<style>
+.big{width:100%;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;margin-top:10px}
+.ghost{width:100%;min-height:50px;border:1px solid var(--line);border-radius:14px;background:none;font-weight:700;margin-top:8px}
+.sim{border-radius:20px;padding:18px;background:var(--ink);color:var(--inv);margin-bottom:16px;position:relative;overflow:hidden}
+.sim svg{position:absolute;inset-inline-start:-10px;bottom:-24px;width:150px;opacity:.12}
+.sim small{opacity:.7}
+.num{font-size:22px;font-weight:800;direction:ltr;text-align:end}
+.st{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;background:var(--acc);color:#fff;font-size:13px;font-weight:700}
+.st.on{background:var(--ok)}
+.h{font-size:24px;font-weight:800;margin-bottom:6px}
+.p{margin:0 0 12px;font-size:15px}
+.mute{color:var(--mute)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quick button{border:1px solid var(--line);background:none;border-radius:16px;padding:14px;text-align:start;min-height:88px;font-weight:700;font-size:15px;line-height:1.35}
+.quick small{display:block;color:var(--mute);font-weight:400;font-size:13px;margin-top:4px}
+.chk{list-style:none;padding:0;margin:0 0 10px}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.45}
+.dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;font-size:12px;font-weight:800}
+.dot.run{border-color:var(--acc);border-top-color:transparent;animation:sp .7s linear infinite}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.bad{background:var(--acc);border-color:var(--acc);color:#fff}
+.dot.skip{border-style:dashed}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-bottom:8px}
+.conf{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 14px}
+.conf i{display:block;height:100%;background:var(--acc)}
+.cause{border-inline-start:4px solid var(--acc);padding:4px 12px;margin-bottom:12px;font-weight:800;font-size:17px;line-height:1.4}
+.ev{font-size:13px;background:var(--bg);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.ev summary{font-weight:700;cursor:pointer;min-height:28px}
+.ev b{display:block;margin-top:6px}
+.ev div{padding:2px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0 8px}
+.steps li{counter-increment:s;display:flex;gap:10px;padding:9px 0;font-size:15px;line-height:1.45}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--inv);display:grid;place-items:center;font-weight:800;font-size:13px}
+.path{font-size:13px;color:var(--mute);display:block}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yn button{min-height:56px;border-radius:14px;border:1px solid var(--line);background:none;font-weight:800;font-size:18px}
+.free{display:flex;gap:8px;margin-top:14px}
+.free input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 12px;font-size:16px}
+.free button{border:0;border-radius:12px;background:var(--ink);color:var(--inv);font-weight:700;padding:0 16px}
+.bub{max-width:85%;padding:9px 12px;border-radius:16px;font-size:13px;margin:6px 0;line-height:1.45}
+.bub.me{background:var(--acc);color:#fff;margin-inline-start:auto;border-end-end-radius:4px;direction:ltr;text-align:start}
+.bub.op{background:var(--bg);border-end-start-radius:4px}
+.code{font-size:30px;font-weight:800;letter-spacing:2px;direction:ltr;text-align:center;padding:10px;border:2px dashed var(--acc);border-radius:14px;margin:8px 0 12px}
+.okbig{text-align:center;padding:24px 0 10px}
+.ring{width:96px;height:96px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:46px;margin:0 auto 14px}
+.alt{list-style:none;padding:0;margin:0 0 12px}
+.alt li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:14px;line-height:1.45}
+.alt li b{display:block}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;width:100%;background:none;border-inline:0;border-top:0;text-align:start;min-height:56px}
+.row b{display:block;font-size:15px}
+.badge{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--bg);white-space:nowrap}
+.badge.ok{background:var(--oks);color:var(--ok)}.badge.acc{background:var(--accs);color:var(--acc)}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:10px 0 6px}
+.seg button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--inv);border-color:var(--ink)}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 64px);left:50%;transform:translateX(-50%);z-index:20;background:var(--ink);color:var(--inv);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;max-width:90vw;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+</style>
+<style>
+#vAgent{display:none;min-height:100dvh}
+.ag-h{padding:calc(env(safe-area-inset-top) + 16px) max(4vw,16px) 14px;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;background:var(--ink);color:var(--inv)}
+.ag-h h1{font-size:clamp(22px,3vw,30px);font-weight:800}
+.ag-h a{color:var(--inv);font-weight:700;font-size:14px;border:1px solid currentColor;border-radius:99px;padding:8px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.ag{max-width:1240px;margin:auto;padding:18px max(4vw,16px) 40px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1}
+.kpi span{font-size:13px;color:var(--mute)}
+.alert{background:var(--acc);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px 14px}
+.box h2{font-size:17px;font-weight:800;padding:10px 0 4px}
+.row[aria-current=true]{background:var(--accs);margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
+.kv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 12px;font-size:14px;margin:8px 0 12px}
+.kv span:nth-child(odd){color:var(--mute)}
+.kv span:nth-child(even){font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:none;font-weight:700}
+.acts button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:800px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:none}
+.sheet{position:fixed;bottom:0;inset-inline:0;max-width:520px;margin:auto;z-index:31;background:var(--card);border-radius:22px 22px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));max-height:88dvh;overflow-y:auto;transform:translateY(105%);transition:transform .25s}
+.sheet.open{transform:none}
+.sheet h2{font-size:18px;font-weight:800;margin:6px 0 4px}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 8px}
+.opt{display:block;width:100%;text-align:start;border:1px solid var(--line);background:none;border-radius:12px;padding:9px 12px;margin-bottom:7px;min-height:44px;font-size:14px;line-height:1.4}
+.opt small{display:block;color:var(--mute);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+</style>
+<style>
+.src{display:inline-block;font-size:11px;font-weight:700;padding:0 7px;border-radius:99px;margin-inline-start:6px;vertical-align:1px;white-space:nowrap}
+.src.real{background:var(--oks);color:var(--ok)}.src.sim{background:var(--bg);color:var(--mute);border:1px solid var(--line)}.src.ans{background:var(--accs);color:var(--acc)}
+.hdr{display:flex;gap:8px;align-items:center}
+.langb{border:1px solid var(--line);background:none;border-radius:99px;font-size:13px;font-weight:700;padding:4px 12px;min-height:34px}
+.legend{font-size:12px;color:var(--mute);margin:-4px 0 10px}
+</style>
+<div id="vApp">
+  <header class="hd"><div class="logo">Echo<b>Trace</b></div><div class="hdr"><span class="net" id="net"></span><button class="langb" id="lang"></button></div></header>
+  <main id="scr" aria-live="polite"></main>
+  <nav class="nav" aria-label="nav">
+    <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H5v-9"/></svg><span data-t="navHome"></span></button>
+    <button data-tab="cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-t="navCases"></span></button>
+    <button data-tab="guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span data-t="navGuides"></span></button>
+  </nav>
+  <button class="fab" id="openDemo" data-t="demo"></button>
+</div>
+
+<div id="vAgent">
+  <header class="ag-h"><h1 data-t="agTitle"></h1><div class="hdr"><button class="langb" id="lang2" style="color:inherit;border-color:currentColor"></button><a href="#app" data-t="agBack"></a></div></header>
+  <div class="ag">
+    <div class="kpi" id="kpi"></div>
+    <div id="alert"></div>
+    <div class="two">
+      <section class="box"><h2 data-t="agCases"></h2><div id="list"></div></section>
+      <section class="box" id="detail"></section>
+    </div>
+    <p class="mute" style="font-size:13px;margin-top:14px" data-t="agNote"></p>
+  </div>
+</div>
+
+<div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" aria-label="demo">
+  <div class="grab"></div>
+  <h2 data-t="dTitle"></h2>
+  <p class="mute" style="font-size:13px;margin:0 0 10px" data-t="dSub"></p>
+  <div id="dCases"></div>
+  <h2 data-t="dConn"></h2>
+  <div class="chs" id="dChans"></div>
+  <p class="mute" style="font-size:12px;margin:10px 0 0" data-t="dTruth"></p>
+  <button class="ghost" id="toAgent" data-t="dAgent"></button>
+  <button class="ghost" id="wipe" data-t="dWipe"></button>
+  <button class="big" id="closeDemo" data-t="dDone"></button>
+</section>
+
+<script>
+{
+let L=(()=>{try{return localStorage.getItem('echotrace.lang')||'ar'}catch(e){return 'ar'}})();
+const TX={
+navHome:['الرئيسية','Home'],navCases:['حالاتي','My cases'],navGuides:['أدلة بدون نت','Offline guides'],demo:['لوحة العرض','Demo panel'],
+langBtn:['English','العربية'],
+agTitle:['لوحة الموظف · EchoTrace','Agent desk · EchoTrace'],agBack:['رجوع لتطبيق العميل','Back to customer app'],agCases:['الحالات','Cases'],
+agNote:['بيانات تجريبية. الحالات المعلّمة «مثال» مزروعة للعرض؛ الباقي من تطبيق العميل على هذا الجهاز.','Sample data. Cases marked “sample” are seeded for the demo; the rest come from the customer app on this device.'],
+dTitle:['لوحة العرض للمحكّمين','Demo panel for judges'],dSub:['اختاروا العميل ووضع الاتصال. التطبيق يتصرف كأنه على جوال ذلك العميل.','Pick a customer and a connection. The app behaves as if it runs on that customer’s phone.'],
+dConn:['الاتصال المتاح','Available connection'],dAgent:['فتح لوحة الموظف','Open agent desk'],dWipe:['مسح بيانات العرض','Clear demo data'],dDone:['تم','Done'],
+dTruth:['في المتصفح: نوع الجهاز وحالة الاتصال قراءة حقيقية. إعدادات الشريحة لا يسمح المتصفح بقراءتها، فهي محاكاة هنا وحقيقية في تطبيق أندرويد.','In the browser, device type and connection are real readings. Browsers cannot read SIM settings, so those are simulated here and real in the Android app.'],
+chAuto:['تلقائي','Automatic'],chAutoS:['اتصال جهازك الفعلي','Your device’s real connection'],chWifi:['Wi-Fi متاح','Wi-Fi available'],chWifiS:['فندق، مطار، بيت','Hotel, airport, home'],
+chSms:['SMS فقط','SMS only'],chSmsS:['الخط القديم يلقط','Old line has signal'],chNone:['بدون أي اتصال','No connection'],chNoneS:['لا نت ولا خط','No internet, no line'],
+netWifi:['متصل · إنترنت','Online'],netSms:['SMS فقط','SMS only'],netNone:['بدون اتصال · وضع الجهاز','Offline · on-device'],
+hello:['هلا','Hi'],simCard:['شريحة eSIM','eSIM'],on:['متصلة','Connected'],off:['غير متصلة','Not connected'],
+homeT:['الشريحة ما تشتغل؟','SIM not working?'],homeOk:['شريحتك شغّالة','Your SIM is working'],
+homeB:['نفحص جوالك وحالة شريحتك ونقول لك السبب والحل، حتى لو ما عندك إنترنت.','We check your phone and your line, tell you the cause and the fix — even with no internet.'],
+btnGo:['الشريحة ما تشتغل','My SIM isn’t working'],qPre:['فحص قبل السفر','Pre-travel check'],qPreS:['جهّز شريحتك وأنت في البيت','Set up your eSIM at home'],qG:['أدلة بدون نت','Offline guides'],qGS:['خطوات لجوالك','Steps for your phone'],
+consT:['قبل ما نبدأ','Before we start'],consB:['نحتاج إذنك لقراءة ما يلزم فقط:','We need your permission to read only what is needed:'],
+cons:[['طراز الجوال ودعمه لـ eSIM وحالة القفل','إعدادات الخطوط والبيانات والتجوال','رسالة الخطأ الظاهرة','حالة شريحتك لدى المشغّل، إذا توفرت قناة'],['Phone model, eSIM support and lock status','Line, data and roaming settings','The error message shown','Your line status at the operator, when a channel is available']],
+consP:['لا نقرأ الصور أو الرسائل أو جهات الاتصال، وتُحذف البيانات بعد إغلاق الحالة وفق نظام حماية البيانات الشخصية.','We never read photos, messages or contacts. Data is deleted when the case is closed, in line with the Personal Data Protection Law.'],
+agree:['موافق، ابدأ الفحص','Agree and start'],back:['رجوع','Back'],
+tagFull:['فحص كامل: الجهاز + المشغّل','Full check: phone + operator'],tagSms:['الجهاز الآن، والمشغّل عبر SMS','Phone now, operator by SMS'],tagNone:['تشخيص على الجهاز فقط','On-device diagnosis only'],
+scanning:['نفحص الآن…','Checking…'],wait:['بانتظار الفحص','waiting'],dev:['الجهاز','Phone'],opr:['المشغّل','Operator'],
+opSkip:['المشغّل: غير متاح بدون اتصال، نكمل بسؤال','Operator: unreachable offline — one question instead'],
+legend:['كل سطر مكتوب جنبه مصدره: حقيقي، أو محاكاة، أو إجابتك.','Each line shows its source: real, simulated, or your answer.'],
+real:['حقيقي','real'],sim:['محاكاة','simulated'],ans:['إجابتك','your answer'],
+rDev:['الجهاز: ','Device: '],rNet:['الاتصال الآن: ','Connection now: '],rSim:['قراءة الشريحة: غير متاحة في المتصفح (متاحة في تطبيق أندرويد)','SIM reading: not available in a browser (available in the Android app)'],
+cWifi:['Wi-Fi','Wi-Fi'],cCell:['بيانات الجوال','Mobile data'],cOnline:['متصل','Online'],cOffline:['غير متصل','Offline'],
+smsRecv:['المشغّل: وصل الفحص. ','Operator: check received. '],
+qTag:['شجرة القرار · سؤال واحد','Decision tree · one question'],qT:['سؤال سريع','Quick question'],yes:['نعم','Yes'],no:['لا','No'],
+free:['أو اكتب رسالة الخطأ اللي تظهر لك','Or type the error message you see'],analyze:['تحليل','Analyze'],
+qHint:['نسأل فقط عن اللي ما نقدر نقرأه من الجوال. التحليل يتم على جهازك بدون إرسال أي شيء.','We only ask what the phone cannot tell us. Analysis runs on your device; nothing is sent.'],
+freeFail:['ما قدرنا نفهم الرسالة، جاوب على السؤال فوق','Couldn’t read that message — please answer the question above'],
+causeT:['السبب','Cause'],causeOff:['تشخيص مرجّح بدون اتصال','Likely cause (offline)'],unsure:['غير حاسم: إجابتك ما تتفق مع قراءات الجوال','Inconclusive: your answer contradicts the phone readings'],
+confL:['مستوى الثقة','Confidence'],evT:['الأدلة','Evidence'],evDev:['من الجهاز','From the phone'],evOp:['من المشغّل','From the operator'],evSms:[' عبر SMS',' via SMS'],evAns:['إجابتك','Your answer'],
+unsureB:['ما نبي نخمّن. بنحوّل حالتك لموظف مع كل اللي قرأناه، عشان ما تعيد القصة.','We won’t guess. We pass your case to an agent with everything we read, so you never repeat your story.'],
+toAgentB:['تحويل لموظف مع التقرير','Send to an agent with the report'],
+steps3:['الحل في 3 خطوات · ','Fix in 3 steps · '],opts:['الخيارات المتاحة','Your options'],applied:['طبّقت الخطوات، تحقق','I did it — check'],altB:['اعتمد البديل','Choose this option'],
+offB:['جوالك سليم من جهته، والإصلاح يحتاج المشغّل. حفظنا تقريرك بهذا الرمز:','Your phone is fine; the fix needs the operator. Your report is saved with this code:'],
+alts:[[['إرسال تلقائي','يُرسل التقرير لحاله أول ما يلقط جوالك أي اتصال.'],['نقطة اتصال من أي شخص','دقيقة إنترنت من جوال مرافق تكفي.'],['اتصال من أي جوال','اقرأ الرمز للموظف وتظهر له حالتك كاملة.'],['Wi-Fi المطار المجاني','يفتح تطبيق الدعم فقط.']],[['Automatic sending','The report goes out as soon as your phone gets any connection.'],['Anyone’s hotspot','One minute of a companion’s internet is enough.'],['Call from any phone','Read the code to the agent and they see your whole case.'],['Free airport Wi-Fi','Opens the support app only.']]],
+saveQ:['احفظ وأرسل عند أول اتصال','Save and send when connected'],sendTech:['إرسال للفريق التقني','Send to the technical team'],
+smsTag:['إصلاح عبر SMS','Fix by SMS'],smsT:['نصلحها من عندنا','We fix it on our side'],
+smsRep:['المشغّل: تم إصدار رمز تفعيل جديد مرتبط بجوالك.','Operator: a new activation code linked to your phone has been issued.'],
+smsNote:['تنزيل الشريحة نفسها يتم من خوادم المشغّل ويحتاج إنترنت لدقيقة: Wi-Fi أو نقطة اتصال من أي شخص. التطبيق يكمل التثبيت تلقائياً أول ما تتصل.','Downloading the eSIM itself comes from the operator’s servers and needs internet for a minute: Wi-Fi or anyone’s hotspot. The app finishes installing as soon as you connect.'],
+smsGo:['اتصلت بالنت، كمّل التثبيت','I’m online — finish installing'],
+actTag:['إجراء آمن داخل التطبيق','Safe in-app action'],running:['جاري التنفيذ…','Working…'],done:['تم','Done'],
+newT:['رمزك الجديد جاهز','Your new code is ready'],newB:['ثبّتناه على جوالك مباشرة بدون مسح QR.','We installed it on your phone directly — no QR scan.'],
+newL:[['أُلغي الرمز القديم','صدر رمز جديد مرتبط بهذا الجهاز','نُزّلت الشريحة وفُعّلت'],['Old code cancelled','New code issued for this phone','eSIM downloaded and activated']],
+verifyB:['تحقق من الاتصال','Check connection'],verT:['نتأكد إنك متصل…','Making sure you’re connected…'],ver1:['التسجيل على الشبكة','Network registration'],ver2:['بيانات الجوال تعمل','Mobile data works'],
+okT:['متصل','Connected'],okB:['من الشكوى إلى الاتصال في {s} ثانية، بدون موظف.','From complaint to connection in {s} seconds, with no agent.'],
+closed:['أغلقنا الحالة بعد ما تأكدنا من الاتصال','Case closed after confirming the connection'],cCause:['السبب: ','Cause: '],cCh:['القناة: ','Channel: '],cCode:['رقم الحالة: ','Case: '],
+home:['الرئيسية','Home'],myCases:['عرض حالاتي','View my cases'],
+hQ:[['محفوظ وجاهز للإرسال','بيوصل التقرير للمشغّل تلقائياً أول ما يتوفر اتصال.'],['Saved and ready to send','The report goes to the operator automatically once a connection is available.']],
+hT:[['وصلت حالتك للفريق التقني','بنرسل لك رسالة أول ما تنحل. ما تحتاج تسوي شيء.'],['Your case is with the technical team','We’ll message you when it’s fixed. Nothing for you to do.']],
+hP:[['تم اعتماد البديل','نتابع معك بالرسائل، وتقريرك محفوظ لو احتجت موظف.'],['Option confirmed','We follow up by SMS; your report is saved if you need an agent.']],
+hA:[['وصلت حالتك للموظف','يشوف التشخيص والأدلة كاملة، فما تحتاج تعيد قصتك.'],['Your case is with an agent','They see the full diagnosis and evidence, so you never repeat your story.']],
+stQ:['بانتظار الإرسال','Waiting to send'],stT:['الفريق التقني','Technical team'],stP:['بديل معتمد','Alternative chosen'],stA:['محوّلة','With agent'],stS:['محلولة ذاتياً','Self-solved'],stC:['مغلقة','Closed'],
+casesT:['حالاتي','My cases'],casesE:['ما عندك حالات. لو واجهتك مشكلة اضغط «الشريحة ما تشتغل» من الرئيسية.','No cases yet. If something goes wrong, tap “My SIM isn’t working” on Home.'],
+guidesT:['أدلة بدون نت','Offline guides'],guidesS:['محفوظة على جوالك وتشتغل بدون اتصال.','Saved on your phone and work offline.'],gRoam:['تفعيل التجوال وخط البيانات','Turn on roaming and the data line'],gAdd:['إضافة eSIM برمز QR','Add an eSIM with a QR code'],
+preTag:['قبل السفر','Before travel'],preT:['نجهّزك قبل ما تطلع','Get ready before you go'],preB:['أغلب مشاكل eSIM تنمنع لو انحلت وأنت في البيت وعندك نت.','Most eSIM problems are prevented if handled at home, with internet.'],
+preL:[['الجوال يدعم eSIM','الجوال غير مقفل على مشغّل آخر','نُزّلت الشريحة الآن، وتبقى مطفأة حتى الوصول','باقة التجوال فعّالة','حُفظت حزمة التشخيص والأدلة على جوالك للاستخدام بدون نت'],['Phone supports eSIM','Phone is not carrier-locked','eSIM downloaded now, kept off until you land','Roaming plan active','Offline diagnosis and guides saved on your phone']],
+preBad:{unsup:['الجوال لا يدعم eSIM، ننصح بشريحة عادية قبل السفر','Phone does not support eSIM — get a physical SIM before you travel'],lock:['الجوال مقفل على مشغّل آخر، اطلب فك القفل قبل السفر','Phone is carrier-locked — ask for an unlock before you travel']},
+preOk:['جاهز للسفر','Ready to travel'],preOkB:['أول ما توصل بنذكّرك بإشعار: فعّل الخط الجديد وتجوال البيانات.','When you land we’ll remind you: turn on the new line and data roaming.'],seeFix:['شوف الحل','See the fix'],
+kpi:[['حالات اليوم','محلولة ذاتياً','متوسط الوقت حتى الاتصال','تحتاج متابعة'],['Cases today','Self-solved','Avg. time to connect','Need follow-up']],min:[' د',' min'],
+outage:['تنبيه: 37 حالة مشابهة خلال ساعة — عطل واسع محتمل في منصة تجهيز eSIM','Alert: 37 similar cases in an hour — possible wide outage on the eSIM provisioning platform'],
+sample:['مثال','sample'],kCase:['الحالة','Case'],kWho:['العميل','Customer'],kCh:['القناة','Channel'],kCause:['السبب','Cause'],kConf:['الثقة','Confidence'],kSt:['الحالة','Status'],
+evCol:['الأدلة كما جمعها التطبيق','Evidence as collected by the app'],noAct:['لا يلزم إجراء.','No action needed.'],
+aFix:['إصدار رمز جديد للعميل','Issue a new code'],aProv:['إعادة تجهيز الملف','Re-provision profile'],aClose:['إغلاق الحالة','Close case'],
+tSample:['هذي حالة مثال للعرض','This is a sample case'],tFix:['أُصدر رمز جديد وأُرسل للعميل','New code issued and sent to the customer'],tClosed:['أُغلقت الحالة','Case closed'],
+evFix:['الموظف أصدر رمزاً جديداً للعميل','Agent issued a new code'],evAuto:['أُرسل تلقائياً عند توفر الاتصال','Sent automatically when connection returned'],
+sentN:['أُرسل {n} تقرير تلقائياً للمشغّل','{n} report(s) sent automatically to the operator'],wiped:['مُسحت بيانات العرض','Demo data cleared'],
+uncertainCause:['غير حاسم — يحتاج موظف','Inconclusive — needs an agent'],noCases:['لا توجد حالات.','No cases.']
+};
+const t=k=>{const v=TX[k];return v?v[L==='ar'?0:1]:k};
+const B=(ar,en)=>L==='ar'?ar:en;
+
+const GUIDE={
+ iphone:{n:'iPhone',roam:[[['افتح الإعدادات ثم «الخلوي»','الإعدادات › الخلوي'],['Open Settings › Cellular','Settings › Cellular']],[['اضغط «بيانات خلوية» واختر الخط الجديد','الخلوي › بيانات خلوية'],['Tap Cellular Data and pick the new line','Cellular › Cellular Data']],[['افتح الخط الجديد وفعّل «تجوال البيانات»','الخلوي › الخط الجديد › تجوال البيانات'],['Open the new line and turn on Data Roaming','Cellular › new line › Data Roaming']]],
+  add:[['الإعدادات › الخلوي › إضافة eSIM','Settings › Cellular › Add eSIM'],['اختر «استخدام رمز QR» وامسح الرمز','Choose Use QR Code and scan'],['سمِّ الخط واختر خط البيانات','Label the line and choose the data line']]},
+ samsung:{n:'Samsung',roam:[[['افتح الإعدادات ثم «الاتصالات»','الإعدادات › الاتصالات'],['Open Settings › Connections','Settings › Connections']],[['«مدير بطاقات SIM» › بيانات الجوال › الخط الجديد','الاتصالات › مدير بطاقات SIM'],['SIM manager › Mobile data › new line','Connections › SIM manager']],[['«شبكات الجوال» وفعّل «تجوال البيانات»','الاتصالات › شبكات الجوال'],['Mobile networks › turn on Data roaming','Connections › Mobile networks']]],
+  add:[['الإعدادات › الاتصالات › مدير بطاقات SIM','Settings › Connections › SIM manager'],['«إضافة eSIM» ثم «مسح رمز QR»','Add eSIM › Scan QR code'],['فعّل الخط الجديد واختره للبيانات','Turn on the new line and use it for data']]},
+ pixel:{n:'Pixel',roam:[[['افتح الإعدادات ثم «الشبكة والإنترنت»','الإعدادات › الشبكة والإنترنت'],['Open Settings › Network & internet','Settings › Network & internet']],[['«شرائح SIM» › الخط الجديد › «بيانات الجوال»','الشبكة والإنترنت › شرائح SIM'],['SIMs › new line › Mobile data','Network & internet › SIMs']],[['في نفس الصفحة فعّل «التجوال»','شرائح SIM › الخط الجديد › التجوال'],['On the same page turn on Roaming','SIMs › new line › Roaming']]],
+  add:[['الإعدادات › الشبكة والإنترنت › شرائح SIM','Settings › Network & internet › SIMs'],['«تنزيل شريحة SIM بدلاً منها» ثم امسح الرمز','Download a SIM instead, then scan'],['فعّل الخط واختره للبيانات','Turn on the line and use it for data']]}
+};
+const CASES=[
+ {id:'roam',t:['مسافرة: التجوال مقفل','Traveller: roaming off'],name:['سارة','Sara'],dev_:'iPhone 14',brand:'iphone',place:['دبي','Dubai'],side:'device',fix:'self',
+  cause:['التجوال مقفل، وبيانات الجوال على الخط القديم','Roaming is off and mobile data is on the old line'],plain:['الشريحة سليمة ومفعّلة. المشكلة في إعدادين داخل جوالك فقط، وتقدرين تصلحينها الحين بدون نت.','Your eSIM is fine and active. Two settings on your phone are wrong, and you can fix them now without internet.'],
+  dev:[['eSIM مثبتة ومفعّلة على الجهاز','خط البيانات الافتراضي: الخط القديم','تجوال البيانات: مقفل','الجوال يلقط شبكة شريك التجوال'],['eSIM installed and active','Default data line: the old line','Data roaming: off','Phone sees a roaming partner network']],bad:[0,1,1,0],
+  op:[['ملف الشريحة: مُنزَّل على هذا الجهاز','الخط وباقة التجوال: فعّالة'],['Profile: downloaded on this phone','Line and roaming plan: active']],opBad:[0,0],
+  q:[['هل تشوفين أشرطة إشارة بجانب الخط الجديد في الإعدادات؟','Do you see signal bars next to the new line in Settings?'],true]},
+ {id:'qr',t:['رمز QR مستخدم من قبل','QR code already used'],name:['خالد','Khalid'],dev_:'Galaxy S23',brand:'samsung',place:['الرياض','Riyadh'],side:'op',fix:'reissue',
+  cause:['رمز QR مستخدم: الملف نُزِّل على جهاز آخر','QR code already used on another phone'],plain:['جوالك سليم. الرمز اللي مسحته انستخدم قبل على جوال ثاني، وتحتاج رمز جديد.','Your phone is fine. The QR code was already used on another phone, so you need a new one.'],
+  dev:[['الجهاز يدعم eSIM وغير مقفل','رسالة الخطأ: «تعذّر إضافة الباقة»','لا توجد eSIM مثبتة على الجهاز'],['Phone supports eSIM and is unlocked','Error: “Unable to add plan”','No eSIM installed on the phone']],bad:[0,1,1],
+  op:[['حالة الملف: مستخدم — نُزِّل على iPhone 11 قبل 3 أيام','الخط والاشتراك: فعّالان'],['Profile: used — downloaded on an iPhone 11 three days ago','Line and plan: active']],opBad:[1,0],
+  off:['الجهاز سليم؛ السبب على الأرجح رمز QR مستخدم أو منتهٍ','Phone is fine; most likely a used or expired QR code'],q:[['هل سبق ومسحت هذا الرمز على جوال ثاني؟','Have you scanned this code on another phone before?'],true],act:['إصدار رمز تفعيل جديد','Issue a new activation code']},
+ {id:'xfer',t:['نقل غير مكتمل من جوال قديم','Transfer from old phone not finished'],name:['نورة','Noura'],dev_:'Pixel 8',brand:'pixel',place:['الرياض','Riyadh'],side:'op',fix:'reissue',
+  cause:['النقل لم يكتمل: الشريحة ما زالت مرتبطة بالجهاز القديم','Transfer not finished: the line is still tied to the old phone'],plain:['الشريحة محجوزة على جوالك القديم. نحررها ونصدر لك رمز جديد لهذا الجوال.','Your line is still reserved for your old phone. We release it and issue a new code for this one.'],
+  dev:[['الجهاز يدعم eSIM وغير مقفل','آخر محاولة نقل: توقفت عند 60%','لا توجد eSIM نشطة على الجهاز'],['Phone supports eSIM and is unlocked','Last transfer attempt stopped at 60%','No active eSIM on the phone']],bad:[0,1,1],
+  op:[['حالة الملف: مرتبط بجهاز Galaxy A54 (القديم)','طلب النقل: معلّق منذ أمس'],['Profile: tied to the old Galaxy A54','Transfer request: pending since yesterday']],opBad:[1,1],
+  off:['الجهاز سليم؛ السبب على الأرجح نقل معلّق لدى المشغّل','Phone is fine; most likely a pending transfer at the operator'],q:[['هل نقلتِ الشريحة من جوال قديم وما زال عندك؟','Did you move the line from an old phone you still have?'],true],act:['تحرير الشريحة من الجهاز القديم وإصدار رمز جديد','Release from the old phone and issue a new code']},
+ {id:'lock',t:['جوال مقفل على مشغّل آخر','Phone locked to another carrier'],name:['محمد','Mohammed'],dev_:'iPhone 13',brand:'iphone',place:['الدمام','Dammam'],side:'device',fix:'partial',
+  cause:['الجوال مقفل على مشغّل آخر','Phone is locked to another carrier'],plain:['الشريحة سليمة، لكن جوالك ما يقبل شرائح غير مشغّله الأصلي حتى يُفك القفل.','Your eSIM is fine, but the phone only accepts its original carrier until it is unlocked.'],
+  dev:[['قفل المشغّل: موجود','رسالة الخطأ: «الشريحة غير مدعومة»','الجهاز يدعم eSIM تقنياً'],['Carrier lock: yes','Error: “SIM not supported”','Phone supports eSIM technically']],bad:[1,1,0],
+  op:[['ملف الشريحة: جاهز وغير مستخدم'],['Profile: ready, not used']],opBad:[0],
+  q:[['هل اشتريت الجوال من مشغّل آخر أو من خارج المملكة؟','Did you buy the phone from another carrier or abroad?'],true],
+  steps:[[['اطلب فك القفل من المشغّل الأصلي للجوال','جهّزنا لك نص الطلب مع رقم IMEI'],['بعد فك القفل امسح نفس الرمز','رمزك محفوظ وما ينحرق'],['أو اطلب شريحة عادية مؤقتة','توصلك خلال 24 ساعة']],[['Ask the original carrier to unlock the phone','We prepared the request with the IMEI'],['After unlocking, scan the same code','Your code is kept and still valid'],['Or request a temporary physical SIM','Delivered within 24 hours']]]},
+ {id:'unsup',t:['جوال لا يدعم eSIM','Phone does not support eSIM'],name:['عبدالله','Abdullah'],dev_:'Galaxy A14',brand:'samsung',place:['جدة','Jeddah'],side:'device',fix:'partial',
+  cause:['الجوال لا يدعم eSIM','Phone does not support eSIM'],plain:['طراز جوالك ما يدعم eSIM أصلاً، فالحل شريحة عادية بنفس الرقم.','Your phone model cannot use eSIM, so the fix is a physical SIM with the same number.'],
+  dev:[['الطراز: Galaxy A14 — لا يدعم eSIM','لا يوجد خيار «إضافة eSIM» في الإعدادات'],['Model: Galaxy A14 — no eSIM support','No “Add eSIM” option in Settings']],bad:[1,1],
+  op:[['ملف الشريحة: جاهز وغير مستخدم'],['Profile: ready, not used']],opBad:[0],
+  q:[['هل يوجد خيار «إضافة eSIM» في إعدادات الجوال؟','Is there an “Add eSIM” option in your phone settings?'],false],
+  steps:[[['حوّل طلبك إلى شريحة عادية بنفس الرقم','بدون رسوم إضافية'],['اختر التوصيل أو الاستلام من فرع','توصيل خلال 24 ساعة'],['أو استرجع قيمة eSIM','تلقائياً بعد التأكيد']],[['Switch to a physical SIM with the same number','No extra fee'],['Choose delivery or branch pick-up','Delivery within 24 hours'],['Or get an eSIM refund','Automatic after you confirm']]]},
+ {id:'prov',t:['خلل تجهيز من جهة المشغّل','Provisioning fault at the operator'],name:['ريم','Reem'],dev_:'iPhone 15',brand:'iphone',place:['مطار الملك خالد','KKIA airport'],side:'op',fix:'tech',
+  cause:['خلل تجهيز لدى المشغّل: الملف عالق «قيد التجهيز»','Operator provisioning fault: profile stuck “in provisioning”'],plain:['المشكلة من عندنا وليست في جوالك. حوّلنا حالتك للفريق التقني مع التقرير كامل، وبنرسل لك أول ما تنحل.','The problem is on our side, not your phone. Your case goes to the technical team with the full report; we’ll message you when it’s fixed.'],
+  dev:[['الجهاز يدعم eSIM وغير مقفل','الإعدادات سليمة','رسالة الخطأ: «انتهت مهلة الاتصال بالخادم»'],['Phone supports eSIM and is unlocked','Settings are correct','Error: “Server connection timed out”']],bad:[0,0,1],
+  op:[['حالة الملف: عالق «قيد التجهيز» منذ 40 دقيقة','37 حالة مشابهة خلال ساعة: عطل واسع محتمل'],['Profile stuck “in provisioning” for 40 minutes','37 similar cases in an hour: possible wide outage']],opBad:[1,1],
+  off:['الجهاز سليم؛ السبب على الأرجح من جهة المشغّل','Phone is fine; most likely an operator-side issue'],q:[['هل أعدت تشغيل الجوال بعد مسح الرمز وما زالت المشكلة؟','Did you restart after scanning the code, and it still fails?'],true]}
+];
+const KEY='echotrace.v2';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const saved=load();
+const S={cs:CASES.find(c=>c.id===saved.cs)||CASES[0],chSel:saved.chSel||'wifi',tab:'home',run:0,ans:null,t0:0,fixed:false,tickets:Array.isArray(saved.tickets)?saved.tickets:[],sel:null,real:{dev:'',net:''}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({cs:S.cs.id,chSel:S.chSel,tickets:S.tickets}))}catch(e){}};
+const SEED=[
+ {code:'ET-SA1203',who:['فهد · iPhone 12 · الرياض','Fahad · iPhone 12 · Riyadh'],cause:['رمز QR منتهي الصلاحية','Expired QR code'],ch:'wifi',conf:95,st:'stS',mins:3,ev:[['رسالة الخطأ: «الرمز غير صالح»','حالة الملف: منتهٍ'],['Error: “Invalid code”','Profile: expired']],sample:1},
+ {code:'ET-SA1188',who:['لمى · Galaxy S22 · لندن','Lama · Galaxy S22 · London'],cause:['التجوال مقفل','Roaming off'],ch:'none',conf:91,st:'stS',mins:2,ev:[['تجوال البيانات: مقفل'],['Data roaming: off']],sample:1},
+ {code:'ET-SA1175',who:['سعد · Pixel 7 · جدة','Saad · Pixel 7 · Jeddah'],cause:['نقل معلّق لدى المشغّل','Pending transfer at operator'],ch:'sms',conf:93,st:'stS',mins:5,ev:[['الملف مرتبط بالجهاز القديم'],['Profile tied to the old phone']],sample:1},
+ {code:'ET-SA1160',who:['هند · iPhone 13 · الدمام','Hind · iPhone 13 · Dammam'],cause:['جوال مقفل على مشغّل آخر','Carrier-locked phone'],ch:'wifi',conf:94,st:'stA',mins:null,ev:[['قفل المشغّل: موجود','العميل اختار شريحة عادية مؤقتة'],['Carrier lock: yes','Customer chose a temporary physical SIM']],sample:1}
+];
+const $=id=>document.getElementById(id),scr=$('scr');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=v=>Array.isArray(v)?v[L==='ar'?0:1]:v;
+const ch=()=>S.chSel==='auto'?(navigator.onLine?'wifi':'none'):S.chSel;
+const who=c=>`${pick(c.name)} · ${c.dev_} · ${pick(c.place)}`;
+const code=()=>'ET-'+S.cs.id.toUpperCase().slice(0,2)+(4700+CASES.indexOf(S.cs)*37+S.tickets.length);
+const srcTag=k=>`<span class="src ${k}">${t(k==='real'?'real':k==='sim'?'sim':'ans')}</span>`;
+let curCode='';
+function toast(x){const d=document.createElement('div');d.className='toast';d.textContent=x;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+const wait=(ms,r)=>new Promise(res=>setTimeout(()=>res(r===S.run),ms));
+
+/* real readings the browser allows */
+async function readReal(){
+  let dev='';
+  try{if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']);dev=[h.model,h.platform,h.platformVersion&&h.platformVersion.split('.')[0]].filter(Boolean).join(' ')}}catch(e){}
+  if(!dev){const u=navigator.userAgent;dev=/iPhone/.test(u)?'iPhone · iOS '+((u.match(/OS (\d+)/)||[])[1]||''):/iPad/.test(u)?'iPad':/Android/.test(u)?'Android '+((u.match(/Android (\d+)/)||[])[1]||''):/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'—'}
+  const c=navigator.connection;const typ=c&&c.type;
+  const net=!navigator.onLine?t('cOffline'):typ==='wifi'?t('cWifi'):typ==='cellular'?t('cCell'):t('cOnline');
+  S.real={dev:dev.trim(),net};
+}
+function i18n(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('lang').textContent=t('langBtn');$('lang2').textContent=t('langBtn');
+}
+function head(){const c=ch();const n=$('net');n.className='net '+c;n.textContent=t(c==='wifi'?'netWifi':c==='sms'?'netSms':'netNone');
+  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab))}
+function demo(){
+  $('dCases').innerHTML=CASES.map(c=>`<button class="opt" data-c="${c.id}" aria-pressed="${c===S.cs}">${esc(pick(c.t))}<small>${esc(who(c))}</small></button>`).join('');
+  $('dChans').innerHTML=[['auto','chAuto','chAutoS'],['wifi','chWifi','chWifiS'],['sms','chSms','chSmsS'],['none','chNone','chNoneS']].map(([k,a,b])=>`<button class="opt" data-ch="${k}" aria-pressed="${k===S.chSel}">${t(a)}<small>${t(b)}</small></button>`).join('');
+}
+const addTicket=x=>{S.tickets.unshift(x);save()};
+
+/* ---------- customer ---------- */
+function home(){
+  S.run++;S.ans=null;S.tab='home';head();const c=S.cs;
+  scr.innerHTML=`<p class="mute" style="margin:0 0 10px">${t('hello')} ${esc(pick(c.name))} 👋</p>
+  <div class="sim"><svg viewBox="0 0 100 100" fill="currentColor"><path d="M20 5h45l25 25v65H20z"/></svg><small>${t('simCard')} · ${esc(c.dev_)}</small><div class="num">+966 5• ••• ${4821+CASES.indexOf(c)*13}</div><span class="st ${S.fixed?'on':''}">${t(S.fixed?'on':'off')}</span></div>
+  <h2 class="h">${t(S.fixed?'homeOk':'homeT')}</h2><p class="p mute">${t('homeB')}</p>
+  <button class="big" id="go">${t('btnGo')}</button>
+  <div class="quick"><button id="pre">${t('qPre')}<small>${t('qPreS')}</small></button><button data-tab="guides">${t('qG')}<small>${t('qGS')}</small></button></div>`;
+}
+function consent(){
+  scr.innerHTML=`<h2 class="h">${t('consT')}</h2><p class="p">${t('consB')}</p>
+  <ul class="chk">${t('cons').map(x=>`<li><span class="dot ok">✓</span>${x}</li>`).join('')}</ul>
+  <p class="mute" style="font-size:13px">${t('consP')}</p>
+  <button class="big" id="ok">${t('agree')}</button><button class="ghost" id="home">${t('back')}</button>`;
+}
+async function scan(){
+  const r=++S.run,c=S.cs,net=ch();S.t0=Date.now();S.ans=null;curCode=code();
+  await readReal();if(r!==S.run)return;
+  const items=[{d:t('rDev')+S.real.dev,g:'real',ok:1},{d:t('rNet')+S.real.net,g:'real',ok:navigator.onLine},{d:t('rSim'),g:'real',ok:1},
+    ...pick(c.dev).map((d,i)=>({d,g:'dev',ok:!c.bad[i]})),...pick(c.op).map((d,i)=>({d,g:'op',ok:!c.opBad[i]}))];
+  scr.innerHTML=`<span class="tag">${t(net==='wifi'?'tagFull':net==='sms'?'tagSms':'tagNone')}</span><h2 class="h">${t('scanning')}</h2><p class="legend">${t('legend')}</p>
+  <ul class="chk">${items.map((x,i)=>`<li id="i${i}"><span class="dot"></span><span class="mute">${x.g==='op'?t('opr'):t('dev')}: ${t('wait')}</span></li>`).join('')}</ul><div id="sm"></div>`;
+  let sent=false;
+  for(let i=0;i<items.length;i++){
+    const li=$('i'+i),x=items[i];if(!li)return;
+    if(x.g==='op'&&net==='none'){li.innerHTML=`<span class="dot skip"></span><span class="mute">${t('opSkip')}</span>`;continue}
+    if(x.g==='op'&&net==='sms'&&!sent){sent=true;$('sm').innerHTML=`<div class="bub me">EchoTrace ${curCode} · DIAG</div>`;if(!await wait(700,r))return}
+    li.querySelector('.dot').className='dot run';
+    if(!await wait(x.g==='real'?300:480,r))return;
+    li.innerHTML=`<span class="dot ${x.ok?'ok':'bad'}">${x.ok?'✓':'!'}</span><span>${esc(x.d)}${srcTag(x.g==='real'?'real':'sim')}</span>`;
+  }
+  if(net==='sms'){$('sm').innerHTML+=`<div class="bub op">${t('smsRecv')}${esc(pick(c.op)[0])}</div>`;if(!await wait(700,r))return}
+  net==='wifi'?result():question();
+}
+function question(){
+  scr.innerHTML=`<span class="tag">${t('qTag')}</span><h2 class="h">${t('qT')}</h2><p class="p">${esc(pick(S.cs.q[0]))}</p>
+  <div class="yn"><button data-a="1">${t('yes')}</button><button data-a="0">${t('no')}</button></div>
+  <form class="free" id="free"><input id="ftxt" placeholder="${t('free')}" aria-label="${t('free')}"><button>${t('analyze')}</button></form>
+  <p class="mute" style="font-size:13px;margin-top:12px">${t('qHint')}</p>`;
+}
+function parseFree(x){
+  const m=[[/مستخدم|استخدم|used|already/i,'qr'],[/تجوال|roam|بيانات|data/i,'roam'],[/مقفل|lock|غير مدعوم|not supported/i,'lock'],[/نقل|transfer|القديم|old phone/i,'xfer'],[/مهلة|timeout|timed out|خادم|server/i,'prov']];
+  const h=m.find(([re])=>re.test(x));return h?h[1]:null;
+}
+function evidence(net){
+  const c=S.cs;
+  const n=pick(c.dev).length+(net!=='none'?pick(c.op).length:0)+(S.ans!==null?1:0)+2;
+  return `<details class="ev"><summary>${t('evT')} (${n})</summary><b>${t('evDev')}</b><div>• ${esc(t('rDev')+S.real.dev)}${srcTag('real')}</div><div>• ${esc(t('rNet')+S.real.net)}${srcTag('real')}</div>${pick(c.dev).map(d=>`<div>• ${esc(d)}${srcTag('sim')}</div>`).join('')}${net!=='none'?`<b>${t('evOp')}${net==='sms'?t('evSms'):''}</b>${pick(c.op).map(d=>`<div>• ${esc(d)}${srcTag('sim')}</div>`).join('')}`:''}${S.ans!==null?`<b>${t('evAns')}</b><div>• ${esc(pick(c.q[0]))} ${t(S.ans?'yes':'no')}${srcTag('ans')}</div>`:''}</details>`;
+}
+function result(){
+  const c=S.cs,net=ch(),offline=net==='none'&&c.side==='op',match=S.ans===null||S.ans===c.q[1];
+  let conf=c.side==='device'?(net==='wifi'?96:91):net==='wifi'?97:net==='sms'?94:62;
+  if(offline&&match)conf=74;if(!match)conf-=38;
+  S.conf=conf;S.causeShown=offline?c.off:c.cause;
+  let h=`<span class="tag">${t(offline?'causeOff':'causeT')}</span>
+  <div class="cause">${conf<60?t('unsure'):esc(pick(S.causeShown))}</div>
+  <div style="display:flex;justify-content:space-between;font-size:13px"><span class="mute">${t('confL')}</span><b>${conf}%</b></div><div class="conf"><i style="width:${conf}%"></i></div>`;
+  if(conf<60){h+=`<p class="p">${t('unsureB')}</p>${evidence(net)}<button class="big" data-h="agent">${t('toAgentB')}</button>`}
+  else if(c.side==='device'){
+    const st=c.fix==='self'?GUIDE[c.brand].roam.map(pick):pick(c.steps);
+    h+=`<p class="p">${esc(pick(c.plain))}</p>${evidence(net)}<b>${c.fix==='self'?t('steps3')+GUIDE[c.brand].n:t('opts')}</b><ol class="steps">${st.map(s=>`<li><div>${esc(s[0])}<span class="path">${esc(s[1])}</span></div></li>`).join('')}</ol>
+    ${c.fix==='self'?`<button class="big" id="vfy">${t('applied')}</button>`:`<button class="big" data-h="part">${t('altB')}</button>`}`}
+  else if(offline){
+    h+=`<p class="p">${t('offB')}</p><div class="code">${curCode}</div><ul class="alt">${t('alts').map(a=>`<li><b>${a[0]}</b>${a[1]}</li>`).join('')}</ul>${evidence(net)}<button class="big" data-h="queue">${t('saveQ')}</button>`}
+  else if(c.fix==='tech'){h+=`<p class="p">${esc(pick(c.plain))}</p>${evidence(net)}<button class="big" data-h="tech">${t('sendTech')}</button>`}
+  else{h+=`<p class="p">${esc(pick(c.plain))}</p>${evidence(net)}<button class="big" id="act">${esc(pick(c.act))}</button>`}
+  scr.innerHTML=h;
+}
+async function act(){
+  const r=S.run,c=S.cs;
+  if(ch()==='sms'){
+    scr.innerHTML=`<span class="tag">${t('smsTag')}</span><h2 class="h">${t('smsT')}</h2><div class="bub me">EchoTrace ${curCode} · FIX</div><div id="rp"></div>`;
+    if(!await wait(900,r))return;
+    $('rp').innerHTML=`<div class="bub op">${t('smsRep')}${srcTag('sim')}</div><p class="mute" style="font-size:13px;margin-top:10px">${t('smsNote')}</p><button class="big" id="vfy">${t('smsGo')}</button>`;
+  }else{
+    scr.innerHTML=`<span class="tag">${t('actTag')}</span><h2 class="h">${t('running')}</h2><ul class="chk"><li><span class="dot run"></span>${esc(pick(c.act))}</li></ul>`;
+    if(!await wait(1100,r))return;
+    scr.innerHTML=`<span class="tag">${t('done')} ${srcTag('sim')}</span><h2 class="h">${t('newT')}</h2><p class="p">${t('newB')}</p><ul class="chk">${t('newL').map(x=>`<li><span class="dot ok">✓</span>${x}</li>`).join('')}</ul><button class="big" id="vfy">${t('verifyB')}</button>`;
+  }
+}
+async function verify(){
+  const r=S.run;
+  scr.innerHTML=`<h2 class="h">${t('verT')}</h2><ul class="chk"><li id="v1"><span class="dot run"></span>${t('ver1')}</li><li id="v2"><span class="dot"></span>${t('ver2')}</li></ul>`;
+  if(!await wait(800,r))return;$('v1').firstChild.className='dot ok';$('v1').firstChild.textContent='✓';$('v2').firstChild.className='dot run';
+  if(!await wait(800,r))return;
+  const sec=Math.max(1,Math.round((Date.now()-S.t0)/1000));S.fixed=true;
+  addTicket({code:curCode,who:whoBoth(S.cs),cause:S.cs.cause,ch:ch(),conf:S.conf,st:'stS',mins:+(sec/60).toFixed(1),ev:evBoth(),t:Date.now()});
+  scr.innerHTML=`<div class="okbig"><div class="ring">✓</div><h2 class="h">${t('okT')}</h2><p class="p mute">${t('okB').replace('{s}',sec)}</p></div><div class="ev"><b style="margin:0">${t('closed')}</b><div>• ${t('cCause')}${esc(pick(S.cs.cause))}</div><div>• ${t('cCh')}${esc(t(ch()==='wifi'?'netWifi':ch()==='sms'?'netSms':'netNone'))}</div><div>• ${t('cCode')}<span dir="ltr">${curCode}</span></div></div><button class="ghost" id="home">${t('home')}</button>`;
+}
+const whoBoth=c=>[`${c.name[0]} · ${c.dev_} · ${c.place[0]}`,`${c.name[1]} · ${c.dev_} · ${c.place[1]}`];
+const evBoth=()=>{const c=S.cs,n=ch();return [0,1].map(i=>c.dev[i].concat(n!=='none'?c.op[i]:[]).concat(S.ans!==null?[`${c.q[0][i]} — ${TX[S.ans?'yes':'no'][i]}`]:[]))};
+function handoff(kind){
+  const c=S.cs,net=ch();
+  const st={queue:'stQ',tech:'stT',part:'stP',agent:'stA'}[kind];
+  addTicket({code:curCode,who:whoBoth(c),cause:S.conf<60?TX.uncertainCause:S.causeShown,ch:net,conf:S.conf,st,mins:null,ev:evBoth(),t:Date.now(),outage:c.fix==='tech'});
+  const m=t({queue:'hQ',tech:'hT',part:'hP',agent:'hA'}[kind]);
+  scr.innerHTML=`<div class="okbig"><div class="ring" style="background:var(--ink);color:var(--inv)">↗</div><h2 class="h">${m[0]}</h2><p class="p mute">${m[1]}</p><div class="code">${curCode}</div></div><button class="ghost" data-tab="cases">${t('myCases')}</button><button class="ghost" id="home">${t('home')}</button>`;
+}
+function pre(){
+  const r=++S.run,c=S.cs;
+  const it=c.id==='unsup'?[t('preBad').unsup]:c.id==='lock'?[t('preBad').lock]:t('preL');
+  const okAll=it.length>1;
+  scr.innerHTML=`<span class="tag">${t('preTag')}</span><h2 class="h">${t('preT')}</h2><p class="p mute">${t('preB')}</p><ul class="chk">${it.map((x,i)=>`<li id="p${i}"><span class="dot"></span>${esc(x)}${srcTag('sim')}</li>`).join('')}</ul><div id="pr"></div>`;
+  (async()=>{for(let i=0;i<it.length;i++){const d=$('p'+i).firstChild;d.className='dot run';if(!await wait(450,r))return;d.className=okAll?'dot ok':'dot bad';d.textContent=okAll?'✓':'!'}
+  $('pr').innerHTML=okAll?`<div class="ev"><b style="margin:0">${t('preOk')}</b><div>${t('preOkB')}</div></div><button class="ghost" id="home">${t('home')}</button>`:`<button class="big" id="go">${t('seeFix')}</button><button class="ghost" id="home">${t('home')}</button>`})();
+}
+function cases(){
+  S.run++;S.tab='cases';head();
+  scr.innerHTML=`<h2 class="h">${t('casesT')}</h2>${S.tickets.length?S.tickets.map(x=>`<div class="row"><div><b dir="ltr" style="text-align:start">${esc(x.code)}</b><span class="mute">${esc(pick(x.cause))}</span></div><span class="badge ${x.st==='stS'||x.st==='stC'?'ok':'acc'}">${esc(t(x.st))}</span></div>`).join(''):`<p class="p mute">${t('casesE')}</p>`}`;
+}
+let gb=null;
+function guides(){
+  S.run++;S.tab='guides';head();gb=gb||S.cs.brand;const g=GUIDE[gb];
+  scr.innerHTML=`<h2 class="h">${t('guidesT')}</h2><p class="p mute">${t('guidesS')}</p>
+  <div class="seg">${Object.entries(GUIDE).map(([k,v])=>`<button data-g="${k}" aria-pressed="${k===gb}">${v.n}</button>`).join('')}</div>
+  <h3 style="font-size:17px;margin-top:12px">${t('gRoam')}</h3><ol class="steps">${g.roam.map(pick).map(s=>`<li><div>${esc(s[0])}<span class="path">${esc(s[1])}</span></div></li>`).join('')}</ol>
+  <h3 style="font-size:17px;margin-top:8px">${t('gAdd')}</h3><ol class="steps">${g.add.map(s=>`<li><div>${esc(pick(s))}</div></li>`).join('')}</ol>`;
+}
+
+/* ---------- agent ---------- */
+function agent(){
+  const all=S.tickets.concat(SEED),self=all.filter(x=>x.st==='stS'),tm=self.filter(x=>x.mins!=null);
+  const avg=tm.length?tm.reduce((a,x)=>a+x.mins,0)/tm.length:0;
+  const open=all.filter(x=>x.st!=='stS'&&x.st!=='stC');
+  const k=t('kpi');
+  $('kpi').innerHTML=[[all.length,k[0]],[Math.round(self.length/all.length*100)+'%',k[1]],[avg.toFixed(1)+t('min'),k[2]],[open.length,k[3]]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('alert').innerHTML=all.some(x=>x.outage&&x.st!=='stC')?`<div class="alert">${t('outage')}</div>`:'';
+  const ord=[...open,...all.filter(x=>!open.includes(x))];
+  if(!S.sel||!all.find(x=>x.code===S.sel))S.sel=ord[0]&&ord[0].code;
+  $('list').innerHTML=ord.map(x=>`<button class="row" data-tk="${esc(x.code)}" aria-current="${x.code===S.sel}"><div><b dir="ltr" style="text-align:start">${esc(x.code)}${x.sample?' · '+t('sample'):''}</b><span class="mute">${esc(pick(x.who))}</span></div><span class="badge ${x.st==='stS'||x.st==='stC'?'ok':'acc'}">${esc(t(x.st))}</span></button>`).join('');
+  const x=all.find(y=>y.code===S.sel);
+  $('detail').innerHTML=x?`<h2>${t('kCase')} <span dir="ltr">${esc(x.code)}</span></h2>
+  <div class="kv"><span>${t('kWho')}</span><span>${esc(pick(x.who))}</span><span>${t('kCh')}</span><span>${esc(t(x.ch==='wifi'?'netWifi':x.ch==='sms'?'netSms':'netNone'))}</span><span>${t('kCause')}</span><span>${esc(pick(x.cause))}</span><span>${t('kConf')}</span><span>${x.conf}%</span><span>${t('kSt')}</span><span>${esc(t(x.st))}</span></div>
+  <div class="ev"><b style="margin:0">${t('evCol')}</b>${pick(x.ev).map(e=>`<div>• ${esc(e)}</div>`).join('')}</div>
+  ${x.st==='stS'||x.st==='stC'?`<p class="mute" style="font-size:14px">${t('noAct')}</p>`:`<div class="acts">${x.st==='stP'?'':`<button class="pri" data-x="fix">${t(x.outage?'aProv':'aFix')}</button>`}<button data-x="close">${t('aClose')}</button></div>`}`:`<p class="mute">${t('noCases')}</p>`;
+}
+function route(){const ag=location.hash==='#agent';$('vApp').style.display=ag?'none':'flex';$('vAgent').style.display=ag?'block':'none';if(ag)agent()}
+function rerender(){i18n();head();if(location.hash==='#agent')agent();({home,cases,guides})[S.tab]();if($('sheet').classList.contains('open'))demo()}
+
+/* ---------- events ---------- */
+function openSheet(o){$('sheet').classList.toggle('open',o);$('veil').style.display=o?'block':'none';if(o)demo()}
+const flush=()=>{if(ch()==='none')return;let n=0;S.tickets.forEach(x=>{if(x.st==='stQ'){x.st='stA';x.ev=x.ev.map((l,i)=>l.concat([TX.evAuto[i]]));n++}});if(n){save();toast(t('sentN').replace('{n}',n))}};
+document.addEventListener('submit',e=>{e.preventDefault();const k=parseFree($('ftxt').value);if(!k){toast(t('freeFail'));return}S.ans=(k===S.cs.id)?S.cs.q[1]:!S.cs.q[1];result()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(b.id==='lang'||b.id==='lang2'){L=L==='ar'?'en':'ar';try{localStorage.setItem('echotrace.lang',L)}catch(err){}rerender();return}
+  if(d.c){S.cs=CASES.find(c=>c.id===d.c);S.fixed=false;gb=null;save();demo();home();return}
+  if(d.ch){S.chSel=d.ch;save();demo();head();flush();home();return}
+  if(d.tab){({home,cases,guides})[d.tab]();return}
+  if(d.g){gb=d.g;guides();return}
+  if(d.a!==undefined){S.ans=d.a==='1';result();return}
+  if(d.h){handoff(d.h);return}
+  if(d.tk){S.sel=d.tk;agent();return}
+  if(d.x){const x=S.tickets.find(y=>y.code===S.sel);if(!x){toast(t('tSample'));return}
+    x.st='stC';if(d.x==='fix')x.ev=x.ev.map((l,i)=>l.concat([TX.evFix[i]]));save();toast(t(d.x==='fix'?'tFix':'tClosed'));agent();return}
+  const id=b.id;
+  if(id==='go')consent();else if(id==='ok')scan();else if(id==='home')home();
+  else if(id==='pre')pre();else if(id==='act')act();else if(id==='vfy')verify();
+  else if(id==='openDemo')openSheet(true);else if(id==='closeDemo')openSheet(false);
+  else if(id==='toAgent'){openSheet(false);location.hash='agent'}
+  else if(id==='wipe'){S.tickets=[];S.fixed=false;save();toast(t('wiped'));openSheet(false);home()}
+});
+$('veil').addEventListener('click',()=>openSheet(false));
+const onNet=()=>{head();flush()};
+window.addEventListener('online',onNet);window.addEventListener('offline',onNet);
+window.addEventListener('hashchange',route);
+i18n();head();home();route();readReal();
+}
+</script>
+
+</body>
+</html>
