@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EchoTrace</string>
+    <string name="lang_switch">English</string>
+
+    <!-- الرئيسية -->
+    <string name="home_device">%1$s · %2$s</string>
+    <string name="home_title">الشريحة ما تشتغل؟</string>
+    <string name="home_body">نفحص جوالك وخطك، ونقول لك السبب الحقيقي ونمشي معك في الحل، حتى لو ما عندك إنترنت.</string>
+    <string name="btn_not_working">الشريحة ما تشتغل</string>
+    <string name="btn_pre_travel">فحص قبل السفر</string>
+    <string name="btn_cases">حالاتي</string>
+    <string name="demo_on">وضع العرض: مفعّل</string>
+    <string name="demo_off">وضع العرض: مطفأ (يقرأ هذا الجوال)</string>
+    <string name="demo_banner">عرض · %1$s · %2$s</string>
+    <string name="demo_pick_case">اختر عميل العرض</string>
+    <string name="demo_pick_channel">وش الاتصال المتاح؟</string>
+    <string name="demo_change">تغيير حالة العرض</string>
+    <string name="demo_roam">مسافرة: التجوال مقفل والبيانات على الخط الخطأ</string>
+    <string name="demo_qr">رمز QR مستخدم من قبل</string>
+    <string name="demo_xfer">نقل غير مكتمل من جوال قديم</string>
+    <string name="demo_lock">جوال مقفل على مشغّل آخر</string>
+    <string name="demo_unsup">جوال لا يدعم eSIM</string>
+    <string name="demo_prov">خلل تجهيز من جهة المشغّل</string>
+    <string name="sim_note">قراءات الجوال حقيقية لما يكون وضع العرض مطفأ. فحوصات جهة المشغّل محاكاة في هذا النموذج.</string>
+
+    <!-- الموافقة -->
+    <string name="consent_title">قبل ما نبدأ</string>
+    <string name="consent_body">نحتاج إذنك لقراءة ما يلزم فقط:</string>
+    <string name="consent_1">طراز الجوال ودعمه لـ eSIM وحالة القفل</string>
+    <string name="consent_2">إعدادات الخطوط والبيانات والتجوال</string>
+    <string name="consent_3">حالة التسجيل على الشبكة</string>
+    <string name="consent_4">حالة خطك لدى المشغّل، إذا توفرت قناة</string>
+    <string name="consent_privacy">لا نقرأ الصور أو الرسائل أو جهات الاتصال، وتُحذف البيانات بعد إغلاق الحالة وفق نظام حماية البيانات الشخصية.</string>
+    <string name="btn_agree">موافق، ابدأ الفحص</string>
+    <string name="btn_back">رجوع</string>
+    <string name="perm_denied">ما تم منح الإذن، والقراءة بتكون محدودة.</string>
+
+    <!-- الفحص -->
+    <string name="scan_title">نفحص الآن…</string>
+    <string name="scan_tag_online">فحص كامل: الجهاز + المشغّل</string>
+    <string name="scan_tag_sms">الجهاز الآن، والمشغّل عبر SMS</string>
+    <string name="scan_tag_none">تشخيص على الجهاز فقط</string>
+
+    <!-- الأسئلة -->
+    <string name="q_title">سؤال سريع</string>
+    <string name="q_hint">نسأل فقط عن اللي ما نقدر نقرأه من الجوال.</string>
+    <string name="yes">نعم</string>
+    <string name="no">لا</string>
+    <string name="q_scanned">هل سبق ومسحت رمز QR هذا على جوال ثاني؟</string>
+    <string name="q_transfer">هل تنقل خطك من جوال قديم؟</string>
+    <string name="q_restarted">هل أعدت تشغيل الجوال بعد تثبيت الشريحة وما زال بدون إشارة؟</string>
+
+    <!-- النتيجة -->
+    <string name="res_tag">السبب</string>
+    <string name="res_tag_offline">السبب المرجّح (بدون اتصال)</string>
+    <string name="conf_label">مستوى الثقة %1$d%%</string>
+    <string name="evidence_title">الأدلة</string>
+    <string name="also_title">وجدنا أيضاً</string>
+    <string name="steps_title">طريقة الحل</string>
+    <string name="src_real">قراءة حقيقية</string>
+    <string name="src_sim">محاكاة</string>
+    <string name="src_answer">إجابتك</string>
+    <string name="ch_online">إنترنت</string>
+    <string name="ch_sms">SMS فقط (خط آخر)</string>
+    <string name="ch_none">بدون اتصال</string>
+
+    <!-- الأدلة -->
+    <string name="ev_model">الجهاز: %1$s · %2$s</string>
+    <string name="ev_net">الاتصال الآن: %1$s</string>
+    <string name="ev_perm_missing">ما تم منح إذن حالة الجوال، فقراءة الشريحة محدودة</string>
+    <string name="ev_airplane_on">وضع الطيران مفعّل</string>
+    <string name="ev_esim_supported">الجوال يدعم eSIM</string>
+    <string name="ev_esim_unsupported">الجوال لا يدعم eSIM</string>
+    <string name="ev_lock_yes">الشريحة مقفلة على مشغّل آخر</string>
+    <string name="ev_lock_no">لا يوجد قفل مشغّل</string>
+    <string name="ev_esim_none">لا توجد شريحة eSIM مثبتة على الجوال</string>
+    <string name="ev_esim_found">eSIM مثبتة: %1$s</string>
+    <string name="ev_data_line_wrong">بيانات الجوال على خط آخر (%1$s)</string>
+    <string name="ev_data_line_ok">بيانات الجوال على خط eSIM</string>
+    <string name="ev_data_off">بيانات الجوال مطفأة</string>
+    <string name="ev_roam_off">أنت خارج المملكة على شبكة شريكة، والتجوال مقفل</string>
+    <string name="ev_not_registered">خط eSIM غير مسجّل على أي شبكة</string>
+    <string name="ev_registered">مسجّل على الشبكة: %1$s</string>
+    <string name="ev_answer">%1$s — %2$s</string>
+    <string name="op_qr_used">المشغّل: الملف نُزِّل على جهاز آخر</string>
+    <string name="op_transfer">المشغّل: الملف ما زال مرتبطاً بالجوال القديم والنقل معلّق</string>
+    <string name="op_prov">المشغّل: الملف عالق بحالة «قيد التجهيز»</string>
+    <string name="op_outage">المشغّل: 37 حالة مشابهة خلال ساعة، عطل واسع محتمل</string>
+    <string name="op_sms_pending">المشغّل بيأكد ويصلح عبر SMS</string>
+    <string name="op_unreachable">المشغّل غير متاح بدون اتصال، والسبب مستنتج على الجهاز</string>
+
+    <!-- الأسباب -->
+    <string name="cause_no_permission">ما قدرنا نقرأ إعدادات الشريحة</string>
+    <string name="cause_airplane">وضع الطيران مفعّل</string>
+    <string name="cause_unsupported">الجوال لا يدعم eSIM</string>
+    <string name="cause_lock">الجوال مقفل على مشغّل آخر</string>
+    <string name="cause_not_installed">الشريحة ما تثبتت بعد</string>
+    <string name="cause_qr_used">رمز QR مستخدم على جوال ثاني</string>
+    <string name="cause_transfer">النقل ما اكتمل: الخط ما زال على الجوال القديم</string>
+    <string name="cause_wrong_line">بيانات الجوال على الخط الخطأ</string>
+    <string name="cause_data_off">بيانات الجوال مطفأة</string>
+    <string name="cause_roaming_off">تجوال البيانات مقفل</string>
+    <string name="cause_restart">الجوال يحتاج إعادة تشغيل</string>
+    <string name="cause_provisioning">خلل تجهيز من جهة المشغّل</string>
+    <string name="cause_all_good">خطك شغّال</string>
+
+    <string name="plain_no_permission">بدون إذن حالة الجوال ما نقدر نشوف خطوطك. امنح الإذن ونعيد الفحص.</string>
+    <string name="plain_airplane">ممكن كل شي سليم، بس وضع الطيران يوقف كل الخطوط.</string>
+    <string name="plain_unsupported">طراز جوالك ما يدعم eSIM أصلاً، فالحل شريحة عادية بنفس الرقم.</string>
+    <string name="plain_lock">الشريحة سليمة، لكن جوالك ما يقبل غير مشغّله الأصلي حتى يُفك القفل.</string>
+    <string name="plain_not_installed">جوالك جاهز، والشريحة بس تحتاج تنضاف. هذي الخطوة تحتاج إنترنت دقيقة تقريباً.</string>
+    <string name="plain_qr_used">جوالك سليم. الرمز انستخدم قبل على جوال ثاني، وتحتاج رمز جديد.</string>
+    <string name="plain_transfer">خطك محجوز على جوالك القديم. نحرره ونصدر رمز جديد لهذا الجوال.</string>
+    <string name="plain_settings">شريحتك مثبتة ومفعّلة. المشكلة في إعدادات جوالك فقط، وتقدر تصلحها الحين بدون نت.</string>
+    <string name="plain_restart">الشريحة مثبتة لكنها ما تسجلت على الشبكة. إعادة التشغيل غالباً تحلها.</string>
+    <string name="plain_provisioning">المشكلة من عندنا وليست في جوالك. نرسل حالتك للفريق التقني مع التقرير كامل.</string>
+    <string name="plain_all_good">ما لقينا أي مشكلة. شريحتك مسجّلة ومضبوطة صح.</string>
+
+    <string-array name="steps_airplane">
+        <item>افتح الإعدادات › وضع الطيران</item>
+        <item>أطفئ وضع الطيران</item>
+        <item>انتظر 30 ثانية ثم اضغط «افحص مرة ثانية»</item>
+    </string-array>
+    <string-array name="steps_unsupported">
+        <item>حوّل طلبك إلى شريحة عادية بنفس الرقم</item>
+        <item>اختر التوصيل أو الاستلام من فرع</item>
+        <item>أو اطلب استرجاع قيمة eSIM</item>
+    </string-array>
+    <string-array name="steps_lock">
+        <item>اطلب فك القفل من المشغّل الأصلي للجوال (نجهّز لك الطلب)</item>
+        <item>بعد فك القفل امسح نفس رمز QR، فهو ما زال صالحاً</item>
+        <item>أو اطلب شريحة عادية مؤقتة</item>
+    </string-array>
+    <string-array name="steps_not_installed">
+        <item>اتصل بأي Wi-Fi أو نقطة اتصال من شخص قريب</item>
+        <item>الإعدادات › الشبكة والإنترنت › شرائح SIM › إضافة eSIM</item>
+        <item>امسح رمز QR ثم اضغط «افحص مرة ثانية»</item>
+    </string-array>
+    <string-array name="steps_wrong_line">
+        <item>افتح الإعدادات › الشبكة والإنترنت › شرائح SIM</item>
+        <item>اختر «بيانات الجوال» وحدد خط eSIM</item>
+        <item>اضغط «افحص مرة ثانية»</item>
+    </string-array>
+    <string-array name="steps_data_off">
+        <item>افتح الإعدادات › الشبكة والإنترنت</item>
+        <item>فعّل «بيانات الجوال» لخط eSIM</item>
+        <item>اضغط «افحص مرة ثانية»</item>
+    </string-array>
+    <string-array name="steps_roaming_off">
+        <item>افتح الإعدادات › الشبكة والإنترنت › شرائح SIM</item>
+        <item>افتح خط eSIM</item>
+        <item>فعّل «التجوال» ثم اضغط «افحص مرة ثانية»</item>
+    </string-array>
+    <string-array name="steps_restart">
+        <item>أعد تشغيل الجوال</item>
+        <item>انتظر دقيقة بعد ما يشتغل</item>
+        <item>افتح EchoTrace واضغط «افحص مرة ثانية»</item>
+    </string-array>
+
+    <!-- الإجراءات -->
+    <string name="btn_open_settings">افتح الإعدادات</string>
+    <string name="btn_check_again">افحص مرة ثانية</string>
+    <string name="btn_fix_now">أصلحها الحين</string>
+    <string name="btn_send_sms">أرسل SMS للمشغّل</string>
+    <string name="btn_save_queue">احفظ وأرسل عند أول اتصال</string>
+    <string name="btn_send_tech">أرسل للفريق التقني</string>
+    <string name="btn_request_alt">اعتمد هذا الخيار</string>
+    <string name="btn_grant">امنح الإذن</string>
+    <string name="btn_home">الرئيسية</string>
+    <string name="btn_new_case">فحص جديد</string>
+
+    <string name="fixing">نصلحها من عند المشغّل…</string>
+    <string name="fix_done_title">رمزك الجديد جاهز</string>
+    <string name="fix_done_body">أُلغي الرمز القديم وصدر رمز جديد مرتبط بهذا الجوال. تثبيته يحتاج إنترنت دقيقة تقريباً.</string>
+    <string name="sms_body">EchoTrace %1$s %2$s</string>
+    <string name="sms_note">بعد ما يرد المشغّل، اتصل بأي Wi-Fi أو نقطة اتصال دقيقة وحدة عشان تنزل الشريحة، ثم اضغط «افحص مرة ثانية».</string>
+    <string name="offline_body">جوالك سليم من جهته، والإصلاح يحتاج المشغّل. حفظنا تقريرك بهذا الرمز:</string>
+    <string name="offline_alt">• يُرسل تلقائياً أول ما يلقط الجوال أي اتصال\n• دقيقة من نقطة اتصال شخص قريب تكفي\n• اتصل بخدمة العملاء من أي جوال واقرأ الرمز\n• Wi-Fi المطار المجاني يفتح تطبيق الدعم</string>
+
+    <string name="verify_fail">ما زال غير متصل. هذا اللي نشوفه الآن:</string>
+    <string name="success_title">متصل</string>
+    <string name="success_body">من الشكوى إلى الاتصال في %1$d ثانية، بدون موظف.</string>
+
+    <string name="hand_pending_title">محفوظ وجاهز للإرسال</string>
+    <string name="hand_pending_body">يوصل التقرير للمشغّل تلقائياً أول ما يتوفر اتصال.</string>
+    <string name="hand_tech_title">حالتك عند الفريق التقني</string>
+    <string name="hand_tech_body">يشوفون التشخيص والأدلة كاملة، فما تعيد قصتك. نرسل لك أول ما تنحل.</string>
+    <string name="hand_alt_title">تم اعتماد الخيار</string>
+    <string name="hand_alt_body">نتابع معك بالرسائل، وتقريرك محفوظ لو احتجت موظف.</string>
+
+    <string name="cases_title">حالاتي</string>
+    <string name="cases_empty">ما عندك حالات.</string>
+    <string name="status_pending">بانتظار الإرسال</string>
+    <string name="status_sent">أُرسلت للمشغّل</string>
+    <string name="status_solved">حلّيتها بنفسك</string>
+    <string name="status_tech">الفريق التقني</string>
+    <string name="status_alt">بديل معتمد</string>
+    <string name="toast_sent">أُرسل %1$d تقرير تلقائياً</string>
+
+    <string name="pre_title">نجهّزك قبل ما تسافر</string>
+    <string name="pre_body">أغلب مشاكل eSIM تنمنع لو انحلت وأنت في البيت وعندك نت.</string>
+    <string name="pre_ok_esim">الجوال يدعم eSIM</string>
+    <string name="pre_ok_lock">الجوال غير مقفل على مشغّل آخر</string>
+    <string name="pre_ok_installed">الشريحة مثبتة، خلها مطفأة حتى توصل</string>
+    <string name="pre_bad_installed">الشريحة ما تثبتت، ثبّتها الحين وأنت عندك نت</string>
+    <string name="pre_roam_hint">أول ما توصل: فعّل خط eSIM وتجوال البيانات</string>
+    <string name="pre_offline">الأدلة والتشخيص بدون نت محفوظة على جوالك</string>
+    <string name="pre_ready">جاهز للسفر</string>
+    <string name="pre_not_ready">صلّح هذا قبل السفر</string>
+</resources>
