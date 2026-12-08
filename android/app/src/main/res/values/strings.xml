@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EchoTrace</string>
+    <string name="lang_switch">العربية</string>
+
+    <!-- Home -->
+    <string name="home_device">%1$s · %2$s</string>
+    <string name="home_title">SIM not working?</string>
+    <string name="home_body">We check your phone and your line, tell you the real cause and walk you through the fix — even with no internet.</string>
+    <string name="btn_not_working">My SIM isn\'t working</string>
+    <string name="btn_pre_travel">Pre-travel check</string>
+    <string name="btn_cases">My cases</string>
+    <string name="demo_on">Demo mode: ON</string>
+    <string name="demo_off">Demo mode: OFF (reading this phone)</string>
+    <string name="demo_banner">Demo · %1$s · %2$s</string>
+    <string name="demo_pick_case">Choose a demo customer</string>
+    <string name="demo_pick_channel">What connection is available?</string>
+    <string name="demo_change">Change demo case</string>
+    <string name="demo_roam">Traveller: roaming off, data on wrong line</string>
+    <string name="demo_qr">QR code already used</string>
+    <string name="demo_xfer">Transfer from old phone not finished</string>
+    <string name="demo_lock">Phone locked to another carrier</string>
+    <string name="demo_unsup">Phone does not support eSIM</string>
+    <string name="demo_prov">Provisioning fault at the operator</string>
+    <string name="sim_note">Phone readings are real when demo mode is off. Operator-side checks are simulated in this prototype.</string>
+
+    <!-- Consent -->
+    <string name="consent_title">Before we start</string>
+    <string name="consent_body">We need your permission to read only what is needed:</string>
+    <string name="consent_1">Phone model, eSIM support and lock status</string>
+    <string name="consent_2">Line, mobile data and roaming settings</string>
+    <string name="consent_3">Network registration status</string>
+    <string name="consent_4">Your line status at the operator, when a channel is available</string>
+    <string name="consent_privacy">We never read photos, messages or contacts. Data is deleted when the case is closed, in line with the Personal Data Protection Law.</string>
+    <string name="btn_agree">Agree and start</string>
+    <string name="btn_back">Back</string>
+    <string name="perm_denied">Permission not granted — reading is limited.</string>
+
+    <!-- Scan -->
+    <string name="scan_title">Checking…</string>
+    <string name="scan_tag_online">Full check: phone + operator</string>
+    <string name="scan_tag_sms">Phone now, operator by SMS</string>
+    <string name="scan_tag_none">On-device diagnosis only</string>
+
+    <!-- Questions -->
+    <string name="q_title">Quick question</string>
+    <string name="q_hint">We only ask about what we cannot read from the phone.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="q_scanned">Have you scanned this QR code on another phone before?</string>
+    <string name="q_transfer">Are you moving your line from an old phone?</string>
+    <string name="q_restarted">Did you restart the phone after installing the eSIM, and it still has no signal?</string>
+
+    <!-- Result -->
+    <string name="res_tag">Cause</string>
+    <string name="res_tag_offline">Likely cause (no connection)</string>
+    <string name="conf_label">Confidence %1$d%%</string>
+    <string name="evidence_title">Evidence</string>
+    <string name="also_title">Also found</string>
+    <string name="steps_title">How to fix it</string>
+    <string name="src_real">real reading</string>
+    <string name="src_sim">simulated</string>
+    <string name="src_answer">your answer</string>
+    <string name="ch_online">Internet</string>
+    <string name="ch_sms">SMS only (other line)</string>
+    <string name="ch_none">No connection</string>
+
+    <!-- Evidence -->
+    <string name="ev_model">Device: %1$s · %2$s</string>
+    <string name="ev_net">Connection now: %1$s</string>
+    <string name="ev_perm_missing">Phone-state permission not granted — SIM readings limited</string>
+    <string name="ev_airplane_on">Airplane mode is ON</string>
+    <string name="ev_esim_supported">Phone supports eSIM</string>
+    <string name="ev_esim_unsupported">Phone does not support eSIM</string>
+    <string name="ev_lock_yes">SIM is network-locked to another carrier</string>
+    <string name="ev_lock_no">No carrier lock detected</string>
+    <string name="ev_esim_none">No eSIM profile installed on this phone</string>
+    <string name="ev_esim_found">eSIM installed: %1$s</string>
+    <string name="ev_data_line_wrong">Mobile data is set to another line (%1$s)</string>
+    <string name="ev_data_line_ok">Mobile data is on the eSIM line</string>
+    <string name="ev_data_off">Mobile data is turned OFF</string>
+    <string name="ev_roam_off">Abroad on a partner network, but data roaming is OFF</string>
+    <string name="ev_not_registered">eSIM line is not registered on any network</string>
+    <string name="ev_registered">Registered on network: %1$s</string>
+    <string name="ev_answer">%1$s — %2$s</string>
+    <string name="op_qr_used">Operator: profile already downloaded on another device</string>
+    <string name="op_transfer">Operator: profile still linked to the old phone, transfer pending</string>
+    <string name="op_prov">Operator: profile stuck in \"provisioning\"</string>
+    <string name="op_outage">Operator: 37 similar cases in the last hour — possible wide outage</string>
+    <string name="op_sms_pending">Operator will confirm and fix by SMS</string>
+    <string name="op_unreachable">Operator unreachable without a connection — cause inferred on the phone</string>
+
+    <!-- Causes -->
+    <string name="cause_no_permission">We could not read the SIM settings</string>
+    <string name="cause_airplane">Airplane mode is on</string>
+    <string name="cause_unsupported">This phone does not support eSIM</string>
+    <string name="cause_lock">Phone is locked to another carrier</string>
+    <string name="cause_not_installed">The eSIM has not been installed yet</string>
+    <string name="cause_qr_used">QR code already used on another phone</string>
+    <string name="cause_transfer">Transfer not finished: line still on the old phone</string>
+    <string name="cause_wrong_line">Mobile data is on the wrong line</string>
+    <string name="cause_data_off">Mobile data is off</string>
+    <string name="cause_roaming_off">Data roaming is off</string>
+    <string name="cause_restart">The phone needs a restart</string>
+    <string name="cause_provisioning">Provisioning fault at the operator</string>
+    <string name="cause_all_good">Your line is working</string>
+
+    <string name="plain_no_permission">Without the phone-state permission we cannot see your lines. Grant it and we will check again.</string>
+    <string name="plain_airplane">Everything else may be fine — airplane mode blocks all lines.</string>
+    <string name="plain_unsupported">Your phone model cannot use eSIM at all, so the fix is a physical SIM with the same number.</string>
+    <string name="plain_lock">Your eSIM is fine, but the phone only accepts its original carrier until it is unlocked.</string>
+    <string name="plain_not_installed">Your phone is ready. The eSIM just needs to be added — this step needs internet for about a minute.</string>
+    <string name="plain_qr_used">Your phone is fine. The QR code was already used on another phone, so you need a new one.</string>
+    <string name="plain_transfer">Your line is still reserved for your old phone. We release it and issue a new code for this one.</string>
+    <string name="plain_settings">Your eSIM is installed and active. The problem is only in your phone settings, and you can fix it now without internet.</string>
+    <string name="plain_restart">The eSIM is installed but not on a network yet. A restart usually fixes this.</string>
+    <string name="plain_provisioning">The problem is on our side, not your phone. We send your case to the technical team with the full report.</string>
+    <string name="plain_all_good">We found no problem. Your eSIM is registered and set up correctly.</string>
+
+    <string-array name="steps_airplane">
+        <item>Open Settings › Airplane mode</item>
+        <item>Turn airplane mode off</item>
+        <item>Wait 30 seconds, then tap Check again</item>
+    </string-array>
+    <string-array name="steps_unsupported">
+        <item>Switch your order to a physical SIM with the same number</item>
+        <item>Choose delivery or pick-up from a branch</item>
+        <item>Or request a refund for the eSIM</item>
+    </string-array>
+    <string-array name="steps_lock">
+        <item>Ask the phone\'s original carrier to unlock it (we prepare the request)</item>
+        <item>After unlocking, scan the same QR code — it is still valid</item>
+        <item>Or request a temporary physical SIM</item>
+    </string-array>
+    <string-array name="steps_not_installed">
+        <item>Connect to any Wi-Fi or a friend\'s hotspot</item>
+        <item>Settings › Network &amp; internet › SIMs › Add eSIM</item>
+        <item>Scan your QR code, then tap Check again</item>
+    </string-array>
+    <string-array name="steps_wrong_line">
+        <item>Open Settings › Network &amp; internet › SIMs</item>
+        <item>Choose Mobile data and select your eSIM line</item>
+        <item>Tap Check again</item>
+    </string-array>
+    <string-array name="steps_data_off">
+        <item>Open Settings › Network &amp; internet</item>
+        <item>Turn Mobile data on for the eSIM line</item>
+        <item>Tap Check again</item>
+    </string-array>
+    <string-array name="steps_roaming_off">
+        <item>Open Settings › Network &amp; internet › SIMs</item>
+        <item>Open your eSIM line</item>
+        <item>Turn Roaming on, then tap Check again</item>
+    </string-array>
+    <string-array name="steps_restart">
+        <item>Restart your phone</item>
+        <item>Wait one minute after it starts</item>
+        <item>Open EchoTrace and tap Check again</item>
+    </string-array>
+
+    <!-- Actions -->
+    <string name="btn_open_settings">Open settings</string>
+    <string name="btn_check_again">Check again</string>
+    <string name="btn_fix_now">Fix it now</string>
+    <string name="btn_send_sms">Send SMS to the operator</string>
+    <string name="btn_save_queue">Save and send when connected</string>
+    <string name="btn_send_tech">Send to the technical team</string>
+    <string name="btn_request_alt">Choose this option</string>
+    <string name="btn_grant">Grant permission</string>
+    <string name="btn_home">Home</string>
+    <string name="btn_new_case">New check</string>
+
+    <string name="fixing">Fixing at the operator…</string>
+    <string name="fix_done_title">Your new code is ready</string>
+    <string name="fix_done_body">The old code was cancelled and a new one is linked to this phone. Installing it needs internet for about a minute.</string>
+    <string name="sms_body">EchoTrace %1$s %2$s</string>
+    <string name="sms_note">After the operator replies, connect to any Wi-Fi or hotspot for one minute to download the eSIM, then tap Check again.</string>
+    <string name="offline_body">Your phone is fine on its side; the fix needs the operator. Your report is saved with this code:</string>
+    <string name="offline_alt">• It is sent automatically as soon as the phone gets any connection\n• One minute of a friend\'s hotspot is enough\n• Call customer care from any phone and read the code\n• Free airport Wi-Fi opens the support app</string>
+
+    <string name="verify_fail">Still not connected. Here is what we see now:</string>
+    <string name="success_title">Connected</string>
+    <string name="success_body">From complaint to connection in %1$d seconds, with no agent.</string>
+
+    <string name="hand_pending_title">Saved and ready to send</string>
+    <string name="hand_pending_body">The report goes to the operator automatically as soon as a connection is available.</string>
+    <string name="hand_tech_title">Your case is with the technical team</string>
+    <string name="hand_tech_body">They see the full diagnosis and evidence, so you never repeat your story. We message you when it is fixed.</string>
+    <string name="hand_alt_title">Option confirmed</string>
+    <string name="hand_alt_body">We follow up by SMS. Your report is saved if you need an agent.</string>
+
+    <string name="cases_title">My cases</string>
+    <string name="cases_empty">No cases yet.</string>
+    <string name="status_pending">Waiting to send</string>
+    <string name="status_sent">Sent to operator</string>
+    <string name="status_solved">Solved by you</string>
+    <string name="status_tech">Technical team</string>
+    <string name="status_alt">Alternative chosen</string>
+    <string name="toast_sent">%1$d report(s) sent automatically</string>
+
+    <string name="pre_title">Get ready before you travel</string>
+    <string name="pre_body">Most eSIM problems are prevented if they are handled at home, with internet.</string>
+    <string name="pre_ok_esim">Phone supports eSIM</string>
+    <string name="pre_ok_lock">Phone is not carrier-locked</string>
+    <string name="pre_ok_installed">eSIM is installed — keep it off until you land</string>
+    <string name="pre_bad_installed">eSIM not installed yet — install it now while you have internet</string>
+    <string name="pre_roam_hint">When you land: turn on the eSIM line and data roaming</string>
+    <string name="pre_offline">Offline guides and diagnosis are saved on this phone</string>
+    <string name="pre_ready">Ready to travel</string>
+    <string name="pre_not_ready">Fix this before you travel</string>
+</resources>
